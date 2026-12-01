@@ -1,0 +1,17 @@
+table,column,personal_data_Y_N,category_identifier_contact_demographic_financial_freetext_none,classification_public_internal_confidential_restricted,why,who_may_see_it_in_clear,masking_rule_for_others
+customers,customer_id,Y,identifier,restricted,Direct stable link across all customer records,Privacy and support staff for case handling; data custodians,Replace with purpose-specific pseudonym or omit
+customers,first_name,Y,identifier,restricted,Identifies a person directly,Support and fulfillment; consented marketing only through its audience view,Initial only outside approved views
+customers,last_name,Y,identifier,restricted,Identifies a person directly,Support and fulfillment; privacy staff,Hide outside approved views
+customers,email,Y,contact,restricted,Direct contact detail and account identifier,Support and privacy; marketing only for validly consented recipients,Show first character and domain only (c***@domain)
+customers,phone,Y,contact,restricted,Direct contact detail,Support and fulfillment when needed,Mask all but last two digits
+customers,birth_date,Y,demographic,restricted,Direct identifying detail and quasi-identifier,Privacy staff only when needed for identity verification,Replace with birth decade or omit
+customers,address,Y,contact,restricted,Precise home or delivery location,Support and fulfillment for an active delivery,Remove or generalise to city
+customers,city,Y,demographic,confidential,Location can identify a person when combined with other attributes,Support and authorised aggregate analysts,Show country only in general analytics
+customers,postal_code,Y,demographic,restricted,Strong quasi-identifier when combined with age and profile,Support and fulfillment,Generalise to department or country
+customers,country,Y,demographic,confidential,Personal when linked to a customer; contributes to uniqueness,Support and authorised analytics,Use country code or omit
+customers,marketing_consent,Y,none,confidential,Customer-linked preference and evidence of lawful campaign eligibility,Privacy and marketing compliance roles,Expose only as a filtered audience; otherwise omit
+customers,loyalty_tier,Y,demographic,confidential,Customer-linked profile attribute and quasi-identifier,Support where needed; consented marketing; approved analytics,Generalise to a broader cohort or omit
+payments,card_last4,Y,financial,restricted,Payment credential fragment that can help identify a payment instrument,Payment operations and Finance when strictly necessary,Remove; do not expose to analytics
+payments,amount,Y,financial,restricted,Customer-linked transaction value,Finance and payment operations; approved aggregate analytics,Expose only in restricted finance systems or aggregate totals
+support_tickets,message,Y,freetext,restricted,Free text can contain names contact details financial data and health or other sensitive disclosures,Assigned support staff and privacy staff,Redact detected identifiers and sensitive details; otherwise hide
+support_tickets,agent_notes,Y,freetext,restricted,Free text may contain identity-verification data and sensitive internal notes,Assigned support staff and privacy staff,Redact identifiers and remove notes not required for the case

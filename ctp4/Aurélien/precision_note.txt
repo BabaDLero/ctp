@@ -1,0 +1,3 @@
+DATE_TIME: 5/20 reviewed findings were real dates of birth (25% precision); the others were phone, order, card or IBAN fragments.
+PERSON: 17/20 reviewed findings were real names (85% precision); three were address/place components.
+Tuning: excluded DATE_TIME from messages, retained it for agent notes, added Belgian/Spanish phone recognition and redacted detected text.
